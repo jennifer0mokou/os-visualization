@@ -15,7 +15,7 @@ os-mokou-visualization/
 │   │   ├── models/       # 数据模型定义
 │   │   └── main.py       # 应用入口
 │   └── pyproject.toml    # 项目配置
-├── frontend/             # 前端界面 (Next.js + ECharts) - 待开发
+├── frontend/             # 前端界面 (Next.js + ECharts)
 └── README.md             # 项目文档
 ```
 
@@ -55,12 +55,12 @@ os-mokou-visualization/
 - **异步处理**: asyncio
 - **实时通信**: WebSocket (预留接口)
 
-### 前端 (待开发)
+### 前端 (已完成)
 - **框架**: Next.js 14+
 - **包管理**: pnpm
 - **可视化**: ECharts
-- **UI组件**: Ant Design / Material-UI
-- **状态管理**: Zustand / Redux Toolkit
+- **UI组件**: Tailwind CSS
+- **状态管理**: React Hooks
 
 ## 快速开始
 
@@ -85,13 +85,26 @@ os-mokou-visualization/
    - API 文档: http://127.0.0.1:8000/docs
    - 健康检查: http://127.0.0.1:8000/health
 
-### 前端开发环境 (待开发)
+### 前端开发环境
 
-```bash
-cd frontend
-pnpm install
-pnpm dev
-```
+1. **环境要求**
+   - Node.js 18+
+   - pnpm 包管理器
+
+2. **安装依赖**
+   ```bash
+   cd frontend
+   pnpm install
+   ```
+
+3. **启动开发服务器**
+   ```bash
+   pnpm dev
+   ```
+
+4. **访问应用**
+   - 本地开发: http://localhost:3000
+   - 生产构建: `pnpm build && pnpm start`
 
 ## API 接口概览
 
@@ -131,16 +144,17 @@ POST   /api/scheduler/schedule        # 执行调度
 - [x] 核心算法实现 (进程管理、IPC、信号量、调度算法)
 - [x] REST API 接口开发
 - [x] 数据模型定义
+- [x] 前端界面开发 (Next.js + ECharts)
+- [x] 可视化图表组件
+- [x] UI/UX 设计与实现
 - [x] 项目文档编写
 
 ### 🔄 进行中
-- [ ] 前端界面开发
 - [ ] WebSocket 实时通信
-- [ ] 可视化图表组件
+- [ ] API 集成测试
 
 ### 📋 待完成
 - [ ] 单元测试编写
-- [ ] API 集成测试
 - [ ] Docker 容器化
 - [ ] CI/CD 部署配置
 
@@ -206,4 +220,4 @@ curl http://127.0.0.1:8000/api/semaphore/status
 
 ---
 
-**注意**: 当前后端已完成开发，前端部分正在开发中。如需了解详细的 API 文档，请查看 `backend/README.md`。
+**注意**: 当前后端和前端均已完成开发。如需了解详细的 API 文档，请查看 `backend/README.md`。前端详细文档请查看 `frontend/README.md`。

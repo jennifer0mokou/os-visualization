@@ -78,11 +78,16 @@ class IPCSimulator:
     def get_queue_status(self) -> Dict[str, Any]:
         """获取队列状态"""
         return {
-            "size": self.message_queue.qsize(),
-            "max_size": self.message_queue.maxsize,
-            "is_full": self.message_queue.full(),
-            "is_empty": self.message_queue.empty(),
-            "messages": [msg.dict() for msg in list(self.messages[-10:])]  # 最近10条消息
+          "is_running": self.is_running,
+          "queue_size": self.message_queue.qsize(),
+          "max_size": self.message_queue.maxsize,
+          "is_full": self.message_queue.full(),
+          "is_empty": self.message_queue.empty(),
+          "producer_id": self.producer_process.id if self.producer_process else None,
+          "consumer_id": self.consumer_process.id if self.consumer_process else None,
+          "messages": [
+            msg.dict() for msg in list(self.messages[-10:])
+          ],  # 最近10条消息
         }
 
     async def start_simulation(self, producer_interval: float = 1.0, consumer_interval: float = 1.5):

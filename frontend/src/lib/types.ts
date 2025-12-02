@@ -89,6 +89,7 @@ export interface SemaphoreStatus {
 // IPC状态响应
 export interface IPCStatus {
   queue_size: number;
+  max_size: number;
   messages: IPCMessage[];
   producer_id?: number;
   consumer_id?: number;

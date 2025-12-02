@@ -276,8 +276,13 @@ class SemaphoreSync:
 
         # 为了避免死锁，我们按照固定的顺序拿起筷子
         # 总是先拿起编号小的筷子，再拿起编号大的筷子
-        chopstick1 = min(philosopher_id, (philosopher_id + 1) % self.num_philosophers)
-        chopstick2 = max(philosopher_id, (philosopher_id + 1) % self.num_philosophers)
+        # chopstick1 = min(philosopher_id, (philosopher_id + 1) % self.num_philosophers)
+        chopstick1 = (
+          philosopher_id - 1
+          if philosopher_id - 1 >= 0
+          else self.num_philosophers - 1
+        )
+        chopstick2 = philosopher_id
 
         # 拿起第一根筷子
         if not self.semaphore_wait(f"chopstick_{chopstick1}", philosopher_id):
@@ -310,20 +315,21 @@ class SemaphoreSync:
         return result
 
     def philosopher_put_chopsticks(self, philosopher_id: int) -> Dict[str, Any]:
-        """哲学家放下筷子"""
-        result = {"success": True, "actions": []}
+      """哲学家放下筷子"""
+      result = {"success": True, "actions": []}
 
-        left = philosopher_id
-        right = (philosopher_id + 1) % self.num_philosophers
+      chopstick1 = (
+        philosopher_id - 1
+        if philosopher_id - 1 >= 0
+        else self.num_philosophers - 1
+      )
+      chopstick2 = philosopher_id
 
-        # 放下筷子
-        self.semaphore_signal(f"chopstick_{left}")
-        self.semaphore_signal(f"chopstick_{right}")
-
-        result["actions"].append(f"put_down_chopsticks_{left}_{right}")
-        return result
-
-
+      # 放下筷子
+      self.semaphore_signal(f"chopstick_{chopstick1}")
+      self.semaphore_signal(f"chopstick_{chopstick2}")
+      result["actions"].append(f"put_down_chopsticks_{chopstick1}_{chopstick2}")
+      return result
 
     def get_status(self) -> Dict[str, Any]:
         """获取同步状态"""
