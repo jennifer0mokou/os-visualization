@@ -4,7 +4,7 @@
 
 'use client';
 
-import { useProcesses, startProcess, pauseProcess, blockProcess, wakeProcess, terminateProcess, resetProcesses } from '@/hooks/useProcessAPI';
+import { useProcesses, startProcess, pauseProcess, blockProcess, wakeProcess, terminateProcess, resetProcesses, executeProcess } from '@/hooks/useProcessAPI';
 import { Process, ProcessState } from '@/lib/types';
 
 interface ProcessListProps {
@@ -39,6 +39,9 @@ export function ProcessList({ selectedProcessId, onProcessSelect }: ProcessListP
           break;
         case 'pause':
           await pauseProcess(processId);
+          break;
+        case 'execute':
+          await executeProcess(processId, 1); // 执行1秒时间片
           break;
         case 'block':
           await blockProcess(processId);
@@ -143,6 +146,18 @@ export function ProcessList({ selectedProcessId, onProcessSelect }: ProcessListP
                       className="px-3 py-1 bg-yellow-600 text-white text-sm rounded hover:bg-yellow-700 transition-colors"
                     >
                       暂停
+                    </button>
+                  )}
+
+                  {(process.state === 'ready' || process.state === 'running') && (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleProcessAction(process.id, 'execute');
+                      }}
+                      className="px-3 py-1 bg-indigo-600 text-white text-sm rounded hover:bg-indigo-700 transition-colors"
+                    >
+                      执行1s时间片
                     </button>
                   )}
 

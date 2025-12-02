@@ -129,7 +129,7 @@ class ProcessManager:
     def execute_process(self, process_id: int, time_slice: float):
         """执行进程指定的时间片"""
         process = self.get_process(process_id)
-        if not process or process.state != ProcessState.RUNNING:
+        if not process or (process.state != ProcessState.RUNNING and process.state != ProcessState.READY):
             return
 
         # 确保进程在运行状态

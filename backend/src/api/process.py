@@ -47,6 +47,19 @@ async def pause_process(process_id: int):
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
+@router.post("/{process_id}/execute", response_model=Process)
+async def execute_process(process_id: int, time_slice: float):
+  """执行进程指定的时间片"""
+  try:
+    print("Executing process", process_id, "for time slice", time_slice)
+    process_manager.execute_process(process_id, time_slice)
+    process = process_manager.get_process(process_id)
+    return process
+  except ValueError as e:
+    raise HTTPException(status_code=404, detail=str(e))
+  except Exception as e:
+    raise HTTPException(status_code=400, detail=str(e))
+
 @router.post("/{process_id}/block", response_model=Process)
 async def block_process(process_id: int):
     """阻塞进程"""

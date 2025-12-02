@@ -66,6 +66,18 @@ export async function pauseProcess(processId: number): Promise<Process> {
   }
 }
 
+// 执行进程指定的时间片
+export async function executeProcess(processId: number, timeSlice: number): Promise<Process> {
+  try {
+    const response = await api.post(`/api/process/${processId}/execute`, null, {
+      params: { time_slice: timeSlice },
+    });
+    return response.data;
+  } catch (error) {
+    throw handleApiError(error);
+  }
+}
+
 // 阻塞进程
 export async function blockProcess(processId: number): Promise<Process> {
   try {
