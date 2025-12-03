@@ -150,7 +150,8 @@ POST   /api/scheduler/schedule        # 执行调度
 - [x] 项目文档编写
 
 ### 📋 待优化
-- [ ] 哲学家问题
+- [ ] 哲学家问题实现优化
+- [ ] 使用WebSocket优化轮询
 
 ## 使用示例
 
